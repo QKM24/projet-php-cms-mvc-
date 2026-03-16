@@ -45,9 +45,9 @@
 </head>
 <body>
     <nav>
-        <div class="brand">⚙️ Admin CMS</div>
+        <div class="brand">Admin CMS</div>
         <div class="user-info">
-            Bonjour, <strong><?= htmlspecialchars($_SESSION['username'] ?? '') ?></strong>
+           <strong><?= htmlspecialchars($_SESSION['username'] ?? '') ?></strong>
             <a href="/logout">Déconnexion</a>
         </div>
     </nav>
@@ -110,7 +110,7 @@
                             </td>
                             <td><?= date('d/m/Y', strtotime($u['created_at'])) ?></td>
                             <td>
-                                <a href="/admin/users/edit?id=<?= $u['id'] ?>" class="btn btn-edit">✏️ Modifier</a>
+                                <a href="/admin/users/edit?id=<?= $u['id'] ?>" class="btn btn-edit">Modifier</a>
                                 <?php if ($u['id'] !== (int)$_SESSION['user_id']): ?>
                                     <a href="/admin/users/delete?id=<?= $u['id'] ?>" class="btn btn-delete" onclick="return confirm('Supprimer ?')">🗑️ Supprimer</a>
                                 <?php endif; ?>
