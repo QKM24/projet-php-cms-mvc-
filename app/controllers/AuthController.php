@@ -101,7 +101,11 @@ class AuthController {
             $token    = $_POST['token']    ?? '';
 
             if (strlen($password) < 8) {
-                $error = 'Le mot de passe doit faire au moins 8 caractères.';
+                $error = 'Le mot de passe doit faire au moins 
+                8 caractères,
+                1 majuscule, 
+                1 minuscule 
+                1 chiffre.';
             } elseif (!$this->userModel->findByToken($token)) {
                 $error = 'Token invalide ou expiré.';
             } else {
